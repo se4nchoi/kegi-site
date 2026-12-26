@@ -1,0 +1,59 @@
+---
+import Gap from './Gap.astro';
+import { groups, label } from '../data/courses';
+const { course = '' } = Astro.props;
+---
+<section class="band apply" id="apply">
+  <div class="split">
+    <div>
+      <h2>신청과 문의</h2>
+      <dl class="contact">
+        <dt>전화</dt><dd><Gap>대표 전화, 상담 시간</Gap></dd>
+        <dt>카카오톡</dt><dd><Gap>채널 주소</Gap></dd>
+        <dt>이메일</dt><dd><Gap>이메일</Gap></dd>
+        <dt>오시는 길</dt><dd><Gap>교육장 주소</Gap></dd>
+      </dl>
+    </div>
+    <form id="form">
+      <fieldset class="kind">
+        <legend>문의 종류</legend>
+        <label><input type="radio" name="kind" value="course" checked /><span>수강 신청</span></label>
+        <label><input type="radio" name="kind" value="business" /><span>기업 문의</span></label>
+      </fieldset>
+      <label class="f" id="f-course">과정
+        <select name="course">
+          <option value="">과정 선택</option>
+          {groups.map((g) => <optgroup label={g.title}>{g.items.map((c) => <option selected={label(c) === course} value={label(c)}>{label(c)}</option>)}</optgroup>)}
+        </select>
+      </label>
+      <label class="f" id="f-company" hidden>회사명<input name="company" autocomplete="organization" /></label>
+      <label class="f">이름<input name="name" autocomplete="name" required /></label>
+      <label class="f">연락처<input name="tel" type="tel" autocomplete="tel" required /></label>
+      <label class="f">이메일<input name="email" type="email" autocomplete="email" /></label>
+      <label class="f full">문의 내용<textarea name="msg" rows="3"></textarea></label>
+      <label class="agree full"><input type="checkbox" name="agree" required /><span>개인정보 수집에 동의합니다 <Gap>수집 항목, 보관 기간</Gap></span></label>
+      <button class="btn full">보내기</button>
+      <p class="full sent" role="status"></p>
+    </form>
+  </div>
+</section>
+<script>
+  const form = document.getElementById('form') as HTMLFormElement;
+  const course = document.getElementById('f-course')!, company = document.getElementById('f-company')!;
+  const setKind = (k: string) => {
+    form.querySelector<HTMLInputElement>(`[name=kind][value=${k}]`)!.checked = true;
+    course.hidden = k !== 'course'; company.hidden = k === 'course';
+  };
+  form.querySelectorAll<HTMLInputElement>('[name=kind]').forEach((r) => r.addEventListener('change', () => setKind(r.value)));
+  document.addEventListener('click', (e) => {
+    const a = (e.target as HTMLElement).closest<HTMLElement>('[data-course],[data-business]');
+    if (!a) return;
+    if (a.dataset.course) { setKind('course'); form.querySelector('select')!.value = a.dataset.course; }
+    else setKind('business');
+  });
+  // Draft: nothing is sent yet. Wire this to the client's inbox before launch.
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    form.querySelector('.sent')!.textContent = '초안 화면이라 전송되지 않았습니다.';
+  });
+</script>

@@ -1,0 +1,67 @@
+---
+import Base from '../../layouts/Base.astro';
+import Gap from '../../components/Gap.astro';
+import Apply from '../../components/Apply.astro';
+import { clauses, standards } from '../../data/audit';
+const facts = [
+  ['교육비', '모듈당 33만원', '부가세 포함 여부'],
+  ['기간', '', '교육 일수, 시간'],
+  ['장소', '', '교육장, 온라인 여부'],
+  ['정원', '', '정원'],
+  ['수료 후', '', '수료증 이름, 발급기관'],
+];
+---
+<Base title="ISO 9001 품질 심사원 과정 | KEGI" description="ISO 9001 품질경영시스템 심사원 양성과정. 한국기업성장교육원(KEGI)">
+  <section class="band hero course">
+    <div class="split">
+      <div class="lead">
+        <a class="back" href="/#courses">전체 과정</a>
+        <h1>ISO 9001<br />품질 심사원 과정</h1>
+        <p>기업의 품질경영시스템이 규격대로 운영되는지 확인하는 심사원을 양성합니다.</p>
+        <div class="acts"><a class="btn gold" href="#apply">수강 신청</a></div>
+      </div>
+      <dl class="facts">{facts.map(([k, v, g]) => <div><dt>{k}</dt><dd>{v} <Gap>{g}</Gap></dd></div>)}</dl>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="split">
+      <h2>이런 분께 맞습니다</h2>
+      <ul class="plain">
+        <li>ISO 심사원으로 활동하려는 분</li>
+        <li>회사의 품질 인증을 맡은 담당자</li>
+        <li>ISO 컨설팅을 준비하는 분</li>
+        <li><Gap>선수 조건, 권장 경력</Gap></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band tint">
+    <div class="split">
+      <div><h2>배우는 내용</h2><p><Gap>일자별 커리큘럼, 2026년 개정판 반영 여부</Gap></p></div>
+      <table>
+        <thead><tr><th>조항</th><th>심사원이 확인하는 것</th></tr></thead>
+        <tbody>{clauses.map((c, i) => <tr><th scope="row">{i + 4} {c}</th><td>{standards[0].q[i]}</td></tr>)}</tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="split">
+      <h2>2027년 일정</h2>
+      <table>
+        <thead><tr><th>기수</th><th>교육일</th><th>상태</th></tr></thead>
+        <tbody>{[1, 2, 3].map(() => <tr><td><Gap>기수</Gap></td><td><Gap>날짜</Gap></td><td><Gap>모집 상태</Gap></td></tr>)}</tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="band tint">
+    <div class="split">
+      <h2>지난 기수</h2>
+      <div class="photo"><Gap>기수별 사진, 인원, 후기</Gap></div>
+    </div>
+  </section>
+
+  <Apply course="ISO 9001 품질" />
+</Base>

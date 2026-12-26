@@ -1,0 +1,61 @@
+---
+import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
+import '../styles/site.css';
+import Gap from '../components/Gap.astro';
+const { title, description } = Astro.props;
+const nav = [['과정', '/#courses'], ['교육 절차', '/#steps'], ['강사', '/#people'], ['후기', '/#reviews'], ['기업 서비스', '/#business']];
+---
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="icon" href="/favicon.png" />
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/">
+      <img src="/mark.png" alt="" width="44" height="44" />
+      <span><b>한국기업성장교육원</b><small>Korea Enterprise Growth Institute</small></span>
+    </a>
+    <nav class="wide">{nav.map(([t, h]) => <a href={h}>{t}</a>)}</nav>
+    <a class="btn" href="/#apply">수강 신청</a>
+    <details class="menu">
+      <summary aria-label="메뉴"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg></summary>
+      <nav>{nav.map(([t, h]) => <a href={h}>{t}</a>)}</nav>
+    </details>
+  </header>
+  <main><slot /></main>
+  <footer class="band">
+    <div class="foot">
+      <div>
+        <p class="fname">한국기업성장교육원 <span>KEGI</span></p>
+        <p>Korea Enterprise Growth Institute</p>
+      </div>
+      <dl>
+        <dt>대표자</dt><dd><Gap>대표자명</Gap></dd>
+        <dt>사업자등록번호</dt><dd><Gap>등록번호</Gap></dd>
+        <dt>주소</dt><dd><Gap>사무실 주소</Gap></dd>
+      </dl>
+      <dl>
+        <dt>전화</dt><dd><Gap>대표 전화</Gap></dd>
+        <dt>이메일</dt><dd><Gap>이메일</Gap></dd>
+        <dt>카카오톡</dt><dd><Gap>채널 주소</Gap></dd>
+        <dt>SNS</dt><dd><Gap>블로그, 인스타그램</Gap></dd>
+      </dl>
+    </div>
+    <p class="legal"><Gap>개인정보처리방침</Gap> <Gap>이용약관·환불 규정</Gap></p>
+  </footer>
+  <script>
+    const menu = document.querySelector<HTMLDetailsElement>('.menu')!;
+    document.addEventListener('click', (e) => {
+      const t = e.target as HTMLElement;
+      if (!menu.contains(t) || t.closest('.menu nav a')) menu.open = false;
+    });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') menu.open = false; });
+  </script>
+</body>
+</html>

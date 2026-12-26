@@ -1,0 +1,44 @@
+---
+import { clauses, standards } from '../data/audit';
+---
+<div class="sheet">
+  <div class="tabs" role="tablist" aria-label="규격">
+    {standards.map((s, i) => (
+      <button role="tab" id={`tab-${i}`} aria-controls={`sheet-${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
+        <b>{s.code}</b><span>{s.name}</span>
+      </button>
+    ))}
+  </div>
+  <div class="papers">
+    {standards.map((s, i) => (
+      <div role="tabpanel" id={`sheet-${i}`} aria-labelledby={`tab-${i}`} class:list={['paper', { on: i === 0 }]}>
+        <p class="ptitle">{s.name} 심사 질문</p>
+        <ol>
+          {clauses.map((c, n) => (
+            <li>
+              <span class="no">{n + 4}</span><b>{c}</b><span class="q">{s.q[n]}</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l5 5L20 6" /></svg>
+            </li>
+          ))}
+        </ol>
+      </div>
+    ))}
+  </div>
+</div>
+<script>
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>('.tabs button')];
+  const pick = (n: number) => tabs.forEach((t, i) => {
+    t.setAttribute('aria-selected', String(i === n));
+    t.tabIndex = i === n ? 0 : -1;
+    document.getElementById(`sheet-${i}`)!.classList.toggle('on', i === n);
+  });
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => pick(i));
+    t.addEventListener('keydown', (e) => {
+      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (!d) return;
+      const n = (i + d + tabs.length) % tabs.length;
+      pick(n); tabs[n].focus();
+    });
+  });
+</script>

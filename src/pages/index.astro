@@ -1,0 +1,120 @@
+---
+import Base from '../layouts/Base.astro';
+import Gap from '../components/Gap.astro';
+import AuditSheet from '../components/AuditSheet.astro';
+import Apply from '../components/Apply.astro';
+import { groups, label } from '../data/courses';
+const steps = [
+  ['신청', '과정을 고르고 신청서를 보냅니다.', '입금 방식, 환불 규정'],
+  ['교육', 'ISO 19011 심사기법은 필수이며 무료입니다.', '교육 일수, 대면/온라인'],
+  ['수료', '수료 기준을 채우면 수료증을 받습니다.', '수료 기준, 발급기관'],
+  ['심사원 등록', '등록기관에 심사원 등록을 신청합니다.', '등록기관, 요건, 비용'],
+  ['등록 이후', '심사 참관과 재교육으로 경험을 쌓습니다.', '참관 기회, 재교육 일정'],
+];
+const biz = [
+  ['ISO 구축 컨설팅', '품질, 환경, 안전보건, 정보보호 경영시스템 구축과 인증 후 관리'],
+  ['AI 거버넌스', 'ISO 42001 기반 컨설팅, AI 위험 평가, 임직원 교육'],
+  ['ESG', 'EcoVadis 평가 대응, AA1000 검증 준비, 공급망 대응 자문'],
+  ['사내 교육', '내부심사원과 실무자 교육을 회사 일정에 맞춰 진행'],
+];
+const faq = [
+  ['수료하면 바로 심사원이 되나요?', '아닙니다. 수료 후 등록기관에 따로 등록을 신청해야 합니다.', '등록기관별 요건'],
+  ['KEGI가 ISO 인증서를 발급하나요?', '아닙니다. 기업의 ISO 인증서는 인증기관이 심사를 거쳐 발급합니다.', ''],
+  ['경력이 없어도 들을 수 있나요?', '', '과정별 선수 조건'],
+  ['교육비 외에 드는 비용이 있나요?', '', '부가세, 교재비, 시험비, 등록비'],
+  ['신청 후 취소하면 환불되나요?', '', '환불 규정'],
+];
+---
+<Base title="한국기업성장교육원 KEGI | ISO 심사원 교육" description="ISO 심사원 양성과정, AI 윤리와 ESG 교육. 한국기업성장교육원(KEGI)">
+  <section class="band hero">
+    <div class="split">
+      <div class="lead">
+        <h1>ISO 심사원 교육,<br />수료에서 등록까지</h1>
+        <p>품질부터 정보보호, 인공지능, ESG까지.<br />심사원의 눈으로 기업을 보는 법을 배웁니다.</p>
+        <div class="acts"><a class="btn gold" href="#courses">과정 보기</a><a class="btn line" href="#apply" data-business>기업 문의</a></div>
+        <p class="next">다음 개강 <Gap>과정명, 날짜</Gap></p>
+      </div>
+      <AuditSheet />
+    </div>
+  </section>
+
+  <section class="band why">
+    <h2>기업은 이제 말보다 증거를 요구받습니다</h2>
+    <div class="three">
+      <div><h3>ISO</h3><p>공공기관과 대기업이 협력사에 인증을 요구합니다. ISO 9001은 2026년 9월 개정되어, 인증 기업은 2029년 9월까지 새 규격으로 바꿔야 합니다.</p></div>
+      <div><h3>AI 윤리</h3><p>인공지능기본법이 2026년 1월 22일 시행됐습니다. 고영향 AI나 생성형 AI로 서비스하는 기업은 그 사실을 이용자에게 미리 알려야 합니다.</p></div>
+      <div><h3>ESG</h3><p>수출 기업과 대기업 협력사는 EcoVadis 같은 공급망 평가를 요구받습니다. 정책과 실행, 결과를 자료로 보여줘야 합니다.</p></div>
+    </div>
+    <p class="so">그 증거를 확인하는 사람이 심사원입니다.</p>
+  </section>
+
+  <section class="band" id="courses">
+    <h2>과정</h2>
+    <div class="courses">
+      {groups.map((g) => (
+        <div class={`grp ${g.id}`}>
+          <h3>{g.title}</h3>
+          <ul>
+            {g.items.map((c) => (
+              <li><a href={c.slug ? `/courses/${c.slug}` : '#apply'} data-course={c.slug ? undefined : label(c)}>
+                <b>{c.code}</b><span>{c.name}</span>
+                <em>{c.price ? `${g.unit} ${c.price}`.trim() : c.note}</em>
+                <i>{c.slug ? '자세히' : c.price ? '신청' : '문의'}</i>
+              </a></li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+    <p class="gaps"><Gap>과정별 2027년 개강일, 필요한 모듈 수, 부가세 포함 여부</Gap></p>
+  </section>
+
+  <section class="band tint">
+    <h2>KEGI를 선택하는 이유</h2>
+    <div class="three">
+      <div><h3>수료가 끝이 아닙니다</h3><p>심사원 등록 절차까지 이어서 안내합니다.</p><Gap>심사원 등록까지 마친 인원</Gap></div>
+      <div><h3>현직 심사원이 가르칩니다</h3><p>실제 심사 현장의 사례로 배웁니다.</p><Gap>사실 확인, 강사 심사 건수</Gap></div>
+      <div><h3>ISO에서 AI, ESG로 넓힙니다</h3><p>한 규격을 배우면 다음 규격은 같은 구조에서 시작합니다.</p><Gap>여러 과정을 들은 수강생 사례</Gap></div>
+    </div>
+  </section>
+
+  <section class="band" id="steps">
+    <h2>신청부터 심사원 등록까지</h2>
+    <ol class="steps">
+      {steps.map(([t, d, g]) => <li><h3>{t}</h3><p>{d}</p><Gap>{g}</Gap></li>)}
+    </ol>
+  </section>
+
+  <section class="band tint" id="people">
+    <h2>강사</h2>
+    <div class="three people">
+      {[1, 2, 3].map(() => <div><div class="photo"><Gap>강사 사진</Gap></div><h3><Gap>이름</Gap></h3><p><Gap>자격, 담당 규격, 심사 경력</Gap></p></div>)}
+    </div>
+  </section>
+
+  <section class="band" id="reviews">
+    <h2>수강 후기</h2>
+    <div class="reviews">
+      <div class="photo"><Gap>교육 현장 사진</Gap></div>
+      <div>
+        {[1, 2, 3].map(() => <blockquote><p><Gap>실제 수강생 후기</Gap></p><footer><Gap>이름, 소속, 과정, 수강 시기</Gap></footer></blockquote>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="band deep" id="business">
+    <div class="split">
+      <div><h2>기업 서비스</h2><a class="btn gold" href="#apply" data-business>기업 문의</a></div>
+      <dl class="biz">{biz.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
+    </div>
+  </section>
+
+  <section class="band" id="faq">
+    <div class="split">
+      <h2>자주 묻는 질문</h2>
+      <div class="faq">{faq.map(([q, a, g]) => <details><summary>{q}</summary><p>{a} {g && <Gap>{g}</Gap>}</p></details>)}</div>
+    </div>
+  </section>
+
+  <Apply />
+</Base>
